@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> تاتو و پیرسینگ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --royal:    #0B3D2E;
+      --deep:     #071F17;
+      --mid:      #145C3F;
+      --accent:   #1A8C5B;
+      --gold:     #C9A84C;
+      --white:    #F5F5F0;
+      --offwhite: #E8E8E0;
+      --muted:    #A8B8B0;
+      --font-display: 'Cinzel Decorative', serif;
+      --font-en:      'Cinzel', serif;
+      --font-fa:      'Vazirmatn', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: var(--font-fa);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(7, 31, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.8rem 4rem; }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-fa);
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; right: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      border-radius: 2px;
+      font-size: 0.85rem !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--deep) !important; }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--gold); transition: 0.3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 4rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 30% 50%, rgba(20, 92, 63, 0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 80% 20%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+        var(--deep);
+    }
+
+    /* ornamental lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .hero-title .highlight { color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: var(--font-fa);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-bottom: 2.8rem;
+      margin-top: 1rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 0.9rem 2.4rem;
+      background: var(--gold);
+      color: var(--deep);
+      border: none;
+      font-family: var(--font-fa);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: #dbb95a; transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 0.9rem 2.4rem;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,245,240,0.3);
+      font-family: var(--font-fa);
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+    /* floating ink drop ornament */
+    .ink-drop {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      animation: morphDrop 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .ink-drop-1 { top: 10%; left: 5%; }
+    .ink-drop-2 { bottom: 15%; right: 5%; width: 200px; height: 200px; animation-delay: -4s; }
+
+    @keyframes morphDrop {
+      0%   { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+      100% { border-radius: 30% 70% 40% 60% / 60% 40% 50% 60%; }
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--royal);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 2rem 4rem;
+      display: flex; justify-content: center; gap: 0;
+    }
+    .stat-item {
+      flex: 1; max-width: 200px;
+      text-align: center;
+      padding: 0 2rem;
+      border-left: 1px solid rgba(201,168,76,0.15);
+    }
+    .stat-item:last-child { border-right: 1px solid rgba(201,168,76,0.15); }
+
+    .stat-num {
+      font-family: var(--font-en);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 6rem 4rem; }
+
+    .section-eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--deep); }
+
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-header .section-desc { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      max-width: 1200px; margin: 0 auto;
+      background: rgba(201,168,76,0.1);
+    }
+
+    .service-card {
+      background: var(--royal);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.4s;
+    }
+    .service-card:hover { background: #0e4a36; }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1.4rem;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(201,168,76,0.3));
+    }
+    .service-name {
+      font-family: var(--font-fa);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .service-price {
+      margin-top: 1.6rem;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding-top: 1rem;
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--deep); padding-top: 2rem; }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 6px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--royal);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .gallery-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--royal), var(--mid));
+      transition: transform 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:hover .gallery-inner { transform: scale(1.05); }
+
+    .gallery-inner::after {
+      content: attr(data-label);
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.7rem 1rem;
+      background: linear-gradient(transparent, rgba(7,31,23,0.9));
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--font-fa);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-inner::after { opacity: 1; }
+
+    /* gallery placeholder patterns */
+    .g1 { background: linear-gradient(135deg, #0B3D2E 0%, #1A5C3F 50%, #0B3D2E 100%); }
+    .g2 { background: linear-gradient(45deg, #071F17, #145C3F); }
+    .g3 { background: linear-gradient(135deg, #0e4a36, #071F17); }
+    .g4 { background: radial-gradient(circle at 40% 40%, #1A8C5B22, #071F17); }
+    .g5 { background: linear-gradient(45deg, #145C3F, #0B3D2E); }
+    .g6 { background: linear-gradient(135deg, #071F17, #0e4a36); }
+
+    /* ─── ABOUT ─── */
+    .about {
+      background: var(--royal);
+      display: flex; align-items: center; gap: 6rem;
+      max-width: 1200px; margin: 0 auto 0;
+    }
+
+    .about-wrap { padding: 6rem 4rem; background: var(--royal); }
+
+    .about-visual {
+      flex: 0 0 420px;
+      position: relative;
+    }
+    .about-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--mid), var(--deep));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 20px,
+        rgba(201,168,76,0.04) 20px, rgba(201,168,76,0.04) 21px
+      );
+    }
+    .about-frame-border {
+      position: absolute;
+      top: -12px; left: -12px; right: -12px; bottom: -12px;
+      border: 1px solid rgba(201,168,76,0.25);
+      pointer-events: none;
+    }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 100px; height: 100px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      color: var(--deep);
+      font-family: var(--font-en);
+      text-align: center;
+    }
+    .about-badge-num { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .about-badge-txt { font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .about-text { flex: 1; }
+    .about-text .section-desc { max-width: 100%; margin-bottom: 2rem; }
+
+    .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .about-feature {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 2px;
+    }
+    .about-feature-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .about-feature-txt { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .about-feature-title { color: var(--white); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+
+    /* ─── ARTISTS ─── */
+    .artists { background: var(--deep); }
+    .artists-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .artist-card {
+      background: var(--royal);
+      border: 1px solid rgba(201,168,76,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .artist-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.35); }
+
+    .artist-photo {
+      width: 100%; height: 280px;
+      background: linear-gradient(135deg, var(--mid), var(--deep));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .artist-photo::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(transparent, var(--royal));
+    }
+
+    .artist-info { padding: 1.5rem; }
+    .artist-name { font-family: var(--font-fa); font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .artist-role { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.08em; margin-top: 0.3rem; font-family: var(--font-fa); }
+    .artist-spec { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; line-height: 1.6; }
+
+    .artist-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .artist-tag {
+      padding: 0.25rem 0.7rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      font-size: 0.72rem;
+      color: var(--gold);
+      border-radius: 1px;
+      font-family: var(--font-fa);
+    }
+
+    /* ─── PROCESS ─── */
+    .process { background: var(--royal); }
+    .process-inner { max-width: 900px; margin: 0 auto; }
+    .process-header { text-align: center; margin-bottom: 4rem; }
+
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      display: flex; gap: 2.5rem; align-items: flex-start;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+    }
+    .process-step:last-child { border-bottom: none; }
+
+    .step-num-wrap {
+      flex-shrink: 0;
+      width: 56px; height: 56px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .step-num {
+      font-family: var(--font-en);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .step-connector {
+      position: absolute; top: 56px; left: 50%;
+      width: 1px; height: calc(100% + 2rem);
+      background: linear-gradient(var(--gold), transparent);
+      opacity: 0.2;
+      transform: translateX(-50%);
+    }
+    .process-step:last-child .step-connector { display: none; }
+
+    .step-content { padding-top: 0.6rem; }
+    .step-title { font-family: var(--font-fa); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--deep); }
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--royal);
+      padding: 2rem;
+      border: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .testimonial-text { font-size: 0.95rem; color: var(--muted); line-height: 1.8; position: relative; z-index: 1; }
+    .testimonial-author { margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; color: var(--white); }
+    .author-service { font-size: 0.78rem; color: var(--gold); margin-top: 0.2rem; }
+
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.8rem; }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--mid) 0%, var(--royal) 60%, var(--deep) 100%);
+      padding: 6rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg, transparent, transparent 30px,
+        rgba(201,168,76,0.03) 30px, rgba(201,168,76,0.03) 31px
+      );
+    }
+    .cta-section .section-title { margin-bottom: 1rem; position: relative; }
+    .cta-section .section-desc { margin: 0 auto 2.5rem; position: relative; text-align: center; }
+    .cta-section .hero-actions { position: relative; }
+
+    .cta-contact {
+      display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; flex-wrap: wrap;
+      position: relative;
+    }
+    .contact-item { display: flex; align-items: center; gap: 0.8rem; }
+    .contact-icon { font-size: 1.3rem; }
+    .contact-txt { font-size: 0.9rem; color: var(--muted); direction: ltr; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 3rem 4rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; flex-wrap: wrap;
+    }
+
+    .footer-brand .nav-logo { display: block; font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); max-width: 240px; line-height: 1.7; }
+
+    .footer-col h4 { font-family: var(--font-fa); font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 1.2rem; letter-spacing: 0.05em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-social { display: flex; gap: 0.8rem; margin-top: 1rem; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 1px;
+    }
+    .social-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      margin-top: 2.5rem; padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 60px; right: 0; left: 0; background: rgba(7,31,23,0.98); padding: 2rem; gap: 1.5rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .stats-bar { padding: 1.5rem; gap: 0; }
+      .stat-item { padding: 0 1rem; }
+      .stat-num { font-size: 1.6rem; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+
+      .about-wrap { padding: 4rem 1.5rem; }
+      .about { flex-direction: column; gap: 3rem; }
+      .about-visual { flex: none; width: 100%; max-width: 380px; align-self: center; }
+      .about-badge { bottom: -10px; right: -10px; }
+
+      footer { padding: 2.5rem 1.5rem 1.5rem; }
+      .footer-inner { gap: 2rem; }
+    }
+
+    @media (max-width: 500px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+      .cta-section { padding: 4rem 1.5rem; }
+      .stat-label { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">piercing,<span>tatto</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">خدمات</a></li>
+      <li><a href="#gallery">گالری</a></li>
+      <li><a href="#process">مراحل کار</a></li>
+      <li><a href="#contact" class="nav-cta">رزرو وقت</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="ink-drop ink-drop-1"></div>
+    <div class="ink-drop ink-drop-2"></div>
+    <div class="hero-content reveal">
+      <p class="hero-eyebrow"> خدمات حرفه‌ای تاتو و پیرسینگ</p>
+      <h1 class="hero-title">بهناز<br/><span class="highlight">بهترین خدمات</span></h1>
+      <p class="hero-subtitle">طراحی منحصربه‌فرد · بهترین متریال.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">رزرو رایگان</a>
+        <a href="#gallery" class="btn-outline">مشاهده گالری</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item reveal">
+      <div class="stat-num">۱۲۰۰+</div>
+      <div class="stat-label">مشتری راضی</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">3</div>
+      <div class="stat-label">سال تجربه</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">۱۵+</div>
+      <div class="stat-label">سبک تاتو</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">۱۰۰٪</div>
+      <div class="stat-label">بهداشت و ایمنی</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-header reveal">
+      <p class="section-eyebrow">خدمات ما</p>
+      <h2 class="section-title">هر چیزی که نیاز داری</h2>
+      <p class="section-desc">از طراحی کاستوم تا پیرسینگ تخصصی — همه با بالاترین استانداردهای بهداشتی</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🖊️</span>
+        <h3 class="service-name">تاتو کاستوم</h3>
+        <p class="service-desc">طراحی اختصاصی بر اساس ایده و شخصیت تو. از اسکچ اولیه تا اجرای نهایی با تو هستیم.</p>
+        <div class="service-price">از 1,500 تومان</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🌑</span>
+        <h3 class="service-name">بلک‌ورک و بلک‌اوت</h3>
+        <p class="service-desc">سبک‌های تاریک و جسورانه با جزئیات دقیق. ایده‌آل برای طرح‌های مینیمال و گرافیک.</p>
+        <div class="service-price">از 1500 تومان</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🌸</span>
+        <h3 class="service-name">سبک جاپانی & نئوتریدیشنال</h3>
+        <p class="service-desc">رنگ‌های غنی، خطوط قوی و موضوعات کلاسیک با دیدگاه مدرن. ماندگار و چشمگیر.</p>
+        <div class="service-price">از 1500 تومان</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💎</span>
+        <h3 class="service-name">پیرسینگ تخصصی</h3>
+        <p class="service-desc">سوراخ‌کاری دقیق با جواهرات استریل تیتانیوم و استیل. گوش، بینی، ناف و سایر موارد.</p>
+        <div class="service-price">از متغیر</div>
+      </div>
+    
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔄</span>
+        <h3 class="service-name">کاور آپ و ترمیم</h3>
+        <p class="service-desc">تاتوی قدیمی یا نامطلوب داری؟ با طراحی هوشمندانه اون رو به یه اثر هنری تبدیل می‌کنیم.</p>
+        <div class="service-price">مشاوره رایگان</div>
+      </div>
+    </div>
+  
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="about-wrap" id="about">
+    <div class="about reveal">
+      <div class="about-visual">
+        <div class="about-frame">
+          <div class="about-frame-border"></div>
+          🎨
+          <div class="about-badge">
+            <span class="about-badge-num">3</span>
+            <span class="about-badge-txt">سال تجربه</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">درباره ما</p>
+        <h2 class="section-title">تاتو و پیرسینگ بهناز</h2>
+        <p class="section-desc">ما هنرمندان حرفه‌ای هستیم که تاتو و پیرسینگ را به عنوان یک هنر جدی می‌گیریم. هر طرح یک داستان است — داستان تو.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <span class="about-feature-icon">🛡️</span>
+            <div>
+              <div class="about-feature-title">بهداشت صد در صد</div>
+              <div class="about-feature-txt">تمام ابزارها استریل یک‌بار مصرف. محیط کاملاً ضدعفونی‌شده. سلامت تو اولویت ماست.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <span class="about-feature-icon">🎯</span>
+            <div>
+              <div class="about-feature-title">طراحی کاستوم</div>
+              <div class="about-feature-txt">هیچ طرحی کپی نمی‌شود. هر تاتو منحصراً برای تو ساخته می‌شود.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <span class="about-feature-icon">💬</span>
+            <div>
+              <div class="about-feature-title">مشاوره رایگان</div>
+              <div class="about-feature-txt">قبل از شروع، با هنرمند خود مشاوره کامل داری. بدون هیچ تعهدی.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTISTS -->
+  <section class="artists" id="artists">
+    <div class="artists-header reveal">
+      <p class="section-eyebrow"></p>
+      <h2 class="section-title">بهترین خدماتی که انجام می دهید</h2>
+      <p class="section-desc" style="margin:0 auto; text-align:center">هر هنر سبک و تخصص خود را دارد. تو اون رو انتخاب می‌کنی.</p>
+    </div>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process-inner">
+      <div class="process-header reveal">
+        <p class="section-eyebrow">مراحل کار</p>
+        <h2 class="section-title">از ایده تا اجرا</h2>
+        <p class="section-desc" style="margin:0 auto; text-align:center">فرآیند ما ساده، شفاف و بدون استرس است</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num-wrap">
+            <span class="step-num">۱</span>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">مشاوره اولیه</h3>
+            <p class="step-desc">با ما تماس بگیر یا حضوری بیا. درباره ایده‌ات، محل و اندازه طرح صحبت می‌کنیم. این مرحله کاملاً رایگان است.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num-wrap">
+            <span class="step-num">۲</span>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">طراحی اختصاصی</h3>
+            <p class="step-desc">هنرمند انتخابی‌ات طرح اختصاصی برایت آماده می‌کند. تغییرات تا زمان رضایت کامل تو ادامه دارد.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num-wrap">
+            <span class="step-num">۳</span>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">آماده‌سازی و استریل</h3>
+            <p class="step-desc">پوست آماده می‌شود، تمام ابزارها استریل می‌شوند. محیط کاملاً ضدعفونی. هیچ سازشی با بهداشت نداریم.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num-wrap">
+            <span class="step-num">۴</span>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">اجرای تاتو یا پیرسینگ</h3>
+            <p class="step-desc">هنرمند با دقت و حوصله کار می‌کند. راحتی تو مهم‌ترین چیز است. می‌توانی در هر لحظه استراحت کنی.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num-wrap">
+            <span class="step-num">۵</span>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">مراقبت پس از تاتو</h3>
+            <p class="step-desc">راهنمای کامل مراقبت دریافت می‌کنی. در صورت هر سؤالی با ما در تماس باش. یک جلسه تاچ‌آپ رایگان هم داری.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-header reveal">
+      <p class="section-eyebrow">نظرات مشتریان</p>
+      <h2 class="section-title">تجربه آن‌ها</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">دقیقاً همون چیزی که توی ذهنم بود رو روی پوستم پیاده کرد. حتی از تصورم هم بهتر شد. محیط کاملاً تمیز و پروفشنال.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">😊</div>
+          <div>
+            <div class="author-name">نگار</div>
+            <div class="author-service">تاتو آستین · بلک‌ورک</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">پیرسینگ گوشم رو پیش بهناز انجام دادم. خیلی حرفه‌ای و بدون درد. جواهراتشون هم خیلی باکیفیت. قطعاً دوباره میام.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🙂</div>
+          <div>
+            <div class="author-name">فاطمه</div>
+            <div class="author-service">پیرسینگ · گوش</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text"> برای تاتوی مینیمالم یه طرح خیلی خوشگ
+          ل که همه ازش تعریف می‌کنن. صبور و دقیق. ممنون از کل تیم.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">😄</div>
+          <div>
+            <div class="author-name">آیدا ک.</div>
+            <div class="author-service">تاتو مینیمال · مچ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <p class="section-eyebrow" style="position:relative">رزرو وقت</p>
+    <h2 class="section-title">آماده‌ای؟ بیا شروع کنیم</h2>
+    <p class="section-desc">مشاوره اول رایگانه. کافیه بهمون بگی چی توی ذهنته.</p>
+    <div class="hero-actions">
+      <a href="tel:+989389353535" class="btn-primary">تماس مستقیم</a>
+    </div>
+    <div class="cta-contact">
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-txt">@tatto.behnaz69
+          تماس با ما دایرکت اینستاگرام
+        </span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <span class="contact-txt">شنبه تا پنج‌شنبه . 10 تا 18</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <span class="contact-txt">0938-935-3535</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><span></span></a>
+        <p>هنر روی پوست، ماندگار در خاطره. استودیو تخصصی تاتو و پیرسینگ در تهران.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">💬</a>
+          <a href="#" class="social-btn">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>خدمات</h4>
+        <ul>
+          <li><a href="#">تاتو کاستوم</a></li>
+          <li><a href="#">بلک‌ورک</a></li>
+          <li><a href="#">رئالیستیک</a></li>
+          <li><a href="#">پیرسینگ</a></li>
+          <li><a href="#">کاور آپ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>استودیو</h4>
+        <ul>
+          <li><a href="#">درباره ما</a></li>
+          <li><a href="#">هنرمندان</a></li>
+          <li><a href="#">گالری</a></li>
+          <li><a href="#">مراقبت پس از تاتو</a></li>
+          <li><a href="#">سؤالات متداول</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تماس</h4>
+        <ul>
+          <li><a href="#">رزرو آنلاین</a></li>
+          <li><a href="#">اینستاگرام</a></li>
+          <li><a href="#">واتساپ</a></li>
+          <li><a href="#">تلگرام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۳ INKREICH — تمام حقوق محفوظ است</p>
+      <p style="direction:ltr; font-family: var(--font-en); font-size:0.75rem; color: var(--muted);">Designed with ♥</p>
+    </div>
+  </footer>
+
+  <script>
+    // NAV scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Smooth active nav highlight
+    const sections = document.querySelectorAll('section[id], div[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
